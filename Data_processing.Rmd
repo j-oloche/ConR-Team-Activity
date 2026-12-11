@@ -11,16 +11,25 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ## R Markdown!
 
+
 Loaded data for region z
 ```{r}
-data<- read.csv("region_z.csv")
+data<- read.csv("cohort.csv")
 ```
+##renaming columns to reflect on how they named theirs.
 
+```{r}
+colnames(data)[colnames(data)=="MH_issue"]<-"Mental"
+colnames(data)[colnames(data)=="Physical_activity"]<-"Physical"
+
+```
 Changed to factors
 ```{r}
 data$Mental<-as.factor(data$Mental)
 data$Belief<-as.factor(data$Belief)
 data$Physical<-as.factor(data$Physical)
+
+levels(data$Physical)
 
 str(data)
 ```
